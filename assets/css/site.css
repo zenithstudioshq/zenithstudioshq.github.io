@@ -408,15 +408,14 @@ html.locked { overflow: hidden; }
 .talk { --slant: clamp(2.75rem, 13vw, 10rem); position: relative; z-index: 3; margin-top: calc(-1 * var(--slant)); padding-block: calc(var(--slant) + clamp(2rem, 6vw, 5rem)) clamp(3rem, 7vw, 6rem); clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); background: #b5f80a; color: #071008; }
 .talk :focus-visible { outline-color: #071008; }
 .talk h2, .talk h1 { font-size: clamp(3.2rem, 17.5vw, 10rem); font-weight: 900; letter-spacing: -.055em; line-height: .88; }
-.talk .cols { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); margin-top: clamp(1.75rem, 4vw, 3.5rem); }
-.talk .who { font-size: 1.1875rem; font-weight: 700; }
-.talk p { margin-top: .35rem; max-width: 30rem; }
-.talk .mail { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: .35rem; font-weight: 700; overflow-wrap: anywhere; text-decoration-thickness: 2px; }
-.talk .mail .icon { flex: none; }
+.talk p { margin-top: clamp(1.5rem, 3vw, 2.5rem); max-width: 34rem; font-size: 1.1875rem; line-height: 1.5; }
+.talk .mail { display: inline-flex; align-items: center; gap: .55em; min-height: 2.75rem; margin-top: .6rem; font-size: clamp(1.0625rem, 3.1vw, 2.4rem); font-weight: 750; letter-spacing: -.02em; overflow-wrap: anywhere; text-decoration-thickness: 2px; }
+.talk .mail .icon { flex: none; width: 1.15em; height: 1.15em; }
 .talk .mail:hover { text-decoration-thickness: 4px; }
-.talk ul { list-style: none; margin: .35rem 0 0; padding: 0; }
-.talk li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
-@media (min-width: 62rem) { .talk .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.social { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.1rem, 3vw, 2rem); list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; }
+.social a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); font-weight: 700; text-decoration: none; }
+.social a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.social .icon { width: 1.6rem; height: 1.6rem; stroke: none; }
 
 /* Footer */
 .site-footer { background: var(--ground); padding-block: 2.5rem max(2.5rem, env(safe-area-inset-bottom)); color: var(--muted); font-size: .97rem; }
@@ -427,7 +426,7 @@ html.locked { overflow: hidden; }
 .site-footer ul a:hover { color: var(--lime); }
 @media (min-width: 62rem) {
   .site-footer .wrap { grid-template-columns: auto 1fr; align-items: start; }
-  .site-footer ul { grid-template-columns: repeat(4, auto); justify-content: end; gap: 0 2.5rem; }
+  .site-footer ul { grid-template-columns: repeat(6, auto); justify-content: end; gap: 0 2.5rem; }
   .site-footer p { grid-column: 1; }
 }
 
