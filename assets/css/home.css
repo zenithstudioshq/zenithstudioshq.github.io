@@ -1,86 +1,114 @@
-/* Home page. The Z of the logo has three strokes, and each one is a window into a game. */
+/* Home page. Three worlds side by side; the middle one opens into the town of Bloomvale. */
 
 .home { padding-top: 0; }
 
-/* ---------- Opening: the Z ---------- */
+/* ---------- Opening: three worlds ---------- */
 .hero { position: relative; }
 .js .hero { height: calc(100vh + 95vh); height: calc(100svh + 95svh); }
 .stage {
-  --o: 0;              /* 0 = the Z, 1 = the town fills the screen (set by motion.js) */
+  --o: 0;              /* 0 = the three worlds, 1 = the town fills the screen (set by motion.js) */
   --x: 50%;            /* where the ruined town ends and the restored one begins */
-  --tilt: 11%;
-  --top: var(--head);
-  --base: .75rem;
-  --bar: 19%;
-  --s: 34%;            /* width of the diagonal */
-  --cut: 14vh;         /* slant at the free ends of the two bars */
-  --gap: .375rem;
+  --tilt: 11%;         /* slant of that line */
   --c: calc(1 - var(--o));
-  --x1: calc(var(--c) * (100% - var(--s)) + var(--o) * (var(--x) + var(--tilt)));
-  --x3: calc(var(--c) * var(--s) + var(--o) * 100%);
-  --x4: calc(var(--o) * (var(--x) - var(--tilt)));
-  --y1: calc(var(--c) * (var(--top) + var(--bar) + var(--gap)));
-  --y2: calc(100% - var(--c) * (var(--base) + var(--bar) + var(--gap)));
+  --gap: .375rem;
+  --top: var(--head);
+  --name: min(18.6vw, 11.5vh);
+  --foot: calc(1.53 * var(--name) + 4.5rem);                    /* room for the name of the studio */
+  --part: calc((100% - var(--top) - var(--foot)) / 3);          /* height of one picture */
+  --early: max(0, 1 - var(--o) * 2.5);                          /* the town is in its place before the ruins appear */
+  --lift: -24%;
+  --drop: 6vw;                                                  /* slant of the cuts */
+  --cut1: calc(var(--top) + 1.14 * var(--part));
+  --cut2: calc(var(--top) + 2.07 * var(--part));
   position: relative; height: 100vh; height: 100svh; min-height: 32rem; overflow: hidden; background: var(--ground); isolation: isolate;
 }
 .js .stage { position: sticky; top: 0; }
 .stage img { width: 100%; height: 100%; object-fit: cover; }
-.stroke, .ruin, .seam { position: absolute; inset: 0; display: block; }
-.stroke { text-decoration: none; -webkit-user-drag: none; }
+.world-pic, .ruin, .seam { position: absolute; inset: 0; display: block; }
+.world-pic { text-decoration: none; -webkit-user-drag: none; animation: arrive .8s var(--ease) backwards; }
+.world-pic.mid { animation-delay: .1s; }
+.world-pic.last { animation-delay: .2s; }
+@keyframes arrive { from { opacity: 0; translate: 0 1.5rem; } }
 .ruin { opacity: calc((var(--o) - .3) * 2.6); }
 
-.stroke-mid { clip-path: polygon(var(--x1) var(--y1), 100% var(--y1), var(--x3) var(--y2), var(--x4) var(--y2)); animation: draw-mid .85s .32s cubic-bezier(.5, .05, .15, 1) backwards; }
-.stroke-mid img { transform: scale(calc(1.12 - .12 * var(--o))); }
-.stroke-top, .stroke-bottom { height: var(--bar); }
-.stroke-top { inset: var(--top) 0 auto; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); transform: translateY(calc(var(--o) * -190%)); animation: draw-top .7s cubic-bezier(.5, .05, .15, 1) backwards; }
-.stroke-bottom { inset: auto 0 var(--base); clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); transform: translateY(calc(var(--o) * 130%)); animation: draw-bottom .7s .85s cubic-bezier(.3, .1, .15, 1) backwards; }
-@keyframes draw-top { from { clip-path: polygon(var(--cut) 0, var(--cut) 0, 0 100%, 0 100%); } }
-@keyframes draw-mid { from { clip-path: polygon(var(--x1) var(--y1), 100% var(--y1), 100% var(--y1), var(--x1) var(--y1)); } }
-@keyframes draw-bottom { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } }
+/* phone and upright tablet: one below the other */
+.first { clip-path: polygon(0 var(--top), 100% var(--top), 100% calc(var(--cut1) - var(--gap)), 0 calc(var(--cut1) + var(--drop) - var(--gap))); transform: translateY(calc(var(--o) * -60%)); }
+.mid {
+  --x1: calc(var(--o) * (var(--x) + var(--tilt)));
+  --x4: calc(var(--o) * (var(--x) - var(--tilt)));
+  clip-path: polygon(var(--x1) calc(var(--c) * (var(--cut1) + var(--drop))), 100% calc(var(--c) * var(--cut1)), 100% calc(100% - var(--c) * (100% - var(--cut2) + var(--gap))), var(--x4) calc(100% - var(--c) * (100% - var(--cut2) - var(--drop) + var(--gap))));
+}
+.last { clip-path: polygon(0 calc(var(--cut2) + var(--drop)), 100% var(--cut2), 100% calc(100% - var(--foot)), 0 calc(100% - var(--foot))); transform: translateY(calc(var(--o) * 60%)); }
+.first picture, .last picture { position: absolute; inset: var(--top) 0 auto; height: calc(1.14 * var(--part) + var(--drop)); }
+.last picture { inset: var(--cut2) 0 var(--foot); height: auto; }
+.first img { object-position: 50% 100%; }
+.last img { object-position: 50% 52%; }
+.mid img { transform: translate(calc(var(--early) * var(--shift, 0%)), calc(var(--early) * var(--lift))); }
 
-.seam { z-index: 1; background: #fff3cf; opacity: calc((var(--o) - .55) * 3); pointer-events: none; clip-path: polygon(calc(var(--x1) - 3px) var(--y1), calc(var(--x1) + 2px) var(--y1), calc(var(--x4) + 2px) var(--y2), calc(var(--x4) - 3px) var(--y2)); }
+/* the line you can drag, once the town is open */
+.seam { z-index: 1; background: #fff3cf; opacity: calc((var(--o) - .55) * 3); pointer-events: none; clip-path: polygon(calc(var(--x) + var(--tilt) - 3px) 0, calc(var(--x) + var(--tilt) + 2px) 0, calc(var(--x) - var(--tilt) + 2px) 100%, calc(var(--x) - var(--tilt) - 3px) 100%); }
 
-/* the lettering sits in the two dark triangles that the Z leaves free */
-.hero-name { position: absolute; z-index: 2; left: var(--gutter); top: calc(var(--top) + var(--bar) + 1.35rem); margin: 0; font-size: min(9.2vw, 6.6vh); line-height: .95; font-weight: 850; letter-spacing: -.035em; text-transform: uppercase; }
-.hero-name span { display: block; margin-top: .22em; font-size: .56em; font-weight: 500; letter-spacing: .02em; color: var(--lime); }
-.hero-say { position: absolute; z-index: 2; right: var(--gutter); bottom: calc(var(--base) + var(--bar) + 1.35rem); display: grid; justify-items: end; gap: .9rem; text-align: right; }
-.hero-say p { max-width: 8.5rem; font-size: 1.0625rem; line-height: 1.3; font-weight: 500; }
-.hero-name, .hero-say { opacity: calc(1 - var(--o) * 4); transform: translateX(calc(var(--o) * var(--go))); }
-.hero-name { --go: -30vw; }
-.hero-say { --go: 30vw; }
-.hero-name > *, .hero-say > * { animation: settle .7s .5s var(--ease) backwards; }
-.hero-say > * { animation-delay: .95s; }
+.hero-name { position: absolute; z-index: 2; left: var(--gutter); bottom: 3.65rem; margin: 0; font-size: var(--name); line-height: .76; font-weight: 850; letter-spacing: -.035em; text-transform: uppercase; }
+.hero-name :is(b, span) { display: block; }
+.hero-name b { font-weight: inherit; }
+.hero-name span { margin-top: .17em; font-size: .835em; font-weight: 500; letter-spacing: -.005em; color: var(--lime); }
+.hero-say { position: absolute; z-index: 2; left: var(--gutter); bottom: 1.35rem; font-size: 1.125rem; line-height: 1.3; font-weight: 500; }
+.hero-name, .hero-say { opacity: calc(1 - var(--o) * 4); transform: translateY(calc(var(--o) * 9rem)); }
+.hero-name > *, .hero-say > * { animation: settle .7s .3s var(--ease) backwards; }
+.hero-say > * { animation-delay: .45s; }
 @keyframes settle { from { opacity: 0; transform: translateY(1.1rem); } }
 
-.stroke-top img { object-position: 50% 30%; }
-.stroke-name { position: absolute; color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 1.2rem rgb(0 0 0 / .55); font-size: 1.05rem; line-height: 1; }
-.stroke-top .stroke-name { right: var(--gutter); bottom: .75rem; font-family: var(--lilita); }
-.stroke-bottom .stroke-name { left: var(--gutter); bottom: .8rem; font-weight: 750; font-stretch: 118%; letter-spacing: -.01em; }
-.stroke-mid .stroke-name { left: 50%; top: 53%; transform: translate(-50%, -50%); font-family: var(--sansita); font-size: 1.2rem; opacity: calc(1 - var(--o) * 5); }
-.stroke img { transition: scale .9s var(--ease); }
-@media (hover: hover) { .stroke:hover img { scale: 1.035; } }
-.stroke:focus-visible { outline: 0; }
-.stroke:focus-visible .stroke-name { outline: 3px solid var(--lime); outline-offset: .35rem; }
+/* all three names in one typeface, above the picture's subject */
+.world-name { position: absolute; left: var(--gutter); color: #fff; text-shadow: 0 1px 2px rgb(0 0 0 / .7), 0 0 .5rem rgb(0 0 0 / .5), 0 0 1.4rem rgb(0 0 0 / .6); font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 800; font-stretch: 118%; letter-spacing: -.025em; line-height: 1; }
+.first .world-name { top: calc(var(--top) + .85rem); }
+.mid .world-name { top: calc(var(--cut1) + var(--drop) + .5rem); opacity: calc(1 - var(--o) * 5); }
+.last .world-name { top: calc(var(--cut2) + var(--drop) + .5rem); }
+.world-pic img { transition: scale .9s var(--ease); }
+@media (hover: hover) { .world-pic:hover img { scale: 1.035; } }
+.world-pic:focus-visible { outline: 0; }
+.world-pic:focus-visible .world-name { outline: 3px solid var(--lime); outline-offset: .35rem; }
 
 /* once the town is open */
 .town-title { position: absolute; z-index: 2; inset: calc(var(--head) + .25rem) var(--gutter) auto; text-align: center; opacity: calc((var(--o) - .72) * 4); transform: translateY(calc((1 - var(--o)) * 2.5rem)); pointer-events: none; }
-.town-title .bv-name { font-size: clamp(3.4rem, 17vw, 9rem); }
+.town-title .bv-name { font-size: clamp(2.8rem, 14.5vw, 8rem); }
 .grip { opacity: calc((var(--o) - .8) * 5); visibility: hidden; }
 .stage.open .grip { visibility: visible; }
-.stage.open .stroke-mid { pointer-events: none; }
+.stage.open .mid { pointer-events: none; }
 .stage.open { touch-action: pan-y; cursor: ew-resize; }
 
+@supports (height: 1svh) { .stage { --name: min(18.6vw, 11.5svh); } }
+
+/* wide screens: next to each other, and the cuts have the slant of the line in the town */
 @media (min-aspect-ratio: 1/1) {
-  .stage { --bar: 21%; --s: 44%; --cut: 38vh; --tilt: 7%; --base: 1rem; }
-  .hero-name { font-size: min(7.2vw, 11.4vh); top: calc(var(--top) + var(--bar) + 2rem); }
-  .hero-say { bottom: calc(var(--base) + var(--bar) + 2rem); gap: 1.4rem; }
-  .hero-say p { max-width: none; font-size: clamp(1.2rem, 1.9vw, 1.75rem); }
-  .stroke-top img { object-position: 50% 12%; }
-  .stroke-name { font-size: 1.35rem; }
-  .stroke-mid .stroke-name { font-size: 1.7rem; }
+  .stage { --tilt: 7%; --name: min(6.15vw, 11vh, 5.75rem); --side: max(var(--gutter), (100vw - 84rem) / 2); --foot: calc(var(--name) + 4rem); --lean: 3.6%; --a: 36.7%; --b: 68.4%; --shift: -4%; --lift: -17%; }
+  .first { clip-path: polygon(0 var(--top), calc(var(--a) + var(--lean) - var(--gap)) var(--top), calc(var(--a) - var(--lean) - var(--gap)) calc(100% - var(--foot)), 0 calc(100% - var(--foot))); transform: translateX(calc(var(--o) * -45%)); }
+  .mid {
+    --x1: calc(var(--c) * (var(--a) + var(--lean)) + var(--o) * (var(--x) + var(--tilt)));
+    --x4: calc(var(--c) * (var(--a) - var(--lean)) + var(--o) * (var(--x) - var(--tilt)));
+    clip-path: polygon(var(--x1) calc(var(--c) * var(--top)), calc(var(--c) * (var(--b) + var(--lean)) + var(--o) * 100%) calc(var(--c) * var(--top)), calc(var(--c) * (var(--b) - var(--lean)) + var(--o) * 100%) calc(100% - var(--c) * var(--foot)), var(--x4) calc(100% - var(--c) * var(--foot)));
+  }
+  .last { clip-path: polygon(calc(var(--b) + var(--lean) + var(--gap)) var(--top), 100% var(--top), 100% calc(100% - var(--foot)), calc(var(--b) - var(--lean) + var(--gap)) calc(100% - var(--foot))); transform: translateX(calc(var(--o) * 45%)); }
+  .first picture, .last picture { inset: var(--top) auto var(--foot) 0; width: calc(var(--a) + var(--lean)); height: auto; }
+  .last picture { inset: var(--top) 0 var(--foot) auto; width: calc(100% - var(--b) + var(--lean)); }
+  .first img { object-position: 42% 100%; }
+  .last img { object-position: 53% 70%; }
+  .world-pic .world-name { top: calc(var(--top) + 1.7rem); font-size: clamp(1.4rem, 2.5vw, 2.9rem); }
+  .mid .world-name { left: calc(var(--a) + var(--lean) + 1.6%); }
+  .last .world-name { left: calc(var(--b) + var(--lean) + 1.6%); }
+  .hero-name { left: var(--side); bottom: 2rem; white-space: nowrap; }
+  .hero-name :is(b, span) { display: inline; }
+  .hero-name span { font-size: 1em; }
+  .hero-say { left: auto; right: var(--side); bottom: 1.85rem; font-size: clamp(1.1rem, 1.7vw, 1.6rem); }
 }
 /* a phone on its side is too low for a stage that stays */
-@media (max-height: 30rem) { .js .hero { height: auto; } .js .stage { position: relative; } .hero-say { gap: .45rem; } .hero-say p { max-width: 7.5rem; font-size: .95rem; line-height: 1.2; } }
+@media (max-height: 30rem) {
+  .js .hero { height: auto; padding-bottom: clamp(2.75rem, 13vw, 10rem); }
+  .js .stage { position: relative; }
+}
+@media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  .stage { min-height: 20rem; }
+}
+html:not(.js) .hero { padding-bottom: clamp(2.75rem, 13vw, 10rem); }
 
 /* ---------- Bloomvale ---------- */
 .edge { --slant: clamp(2.75rem, 13vw, 10rem); position: relative; z-index: 2; margin-top: calc(-1 * var(--slant)); padding-top: calc(var(--slant) + clamp(2rem, 6vw, 5rem)); clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); }
@@ -113,7 +141,7 @@
 .edge.paw-hero { padding-top: 0; }
 .edge.paw-hero .wrap { padding-top: calc(var(--slant) + clamp(1.5rem, 5vw, 4rem)); }
 .greet { position: relative; z-index: 1; margin-top: -1px; background: #fdf1dc; color: #3a1b10; padding: 1.25rem 0 calc(clamp(2.75rem, 13vw, 10rem) + 2.5rem); }
-.greet p { font-size: clamp(1.35rem, 5.6vw, 2.1rem); line-height: 1.2; font-family: var(--lilita); }
+.greet p { font-size: clamp(1.3rem, 5.4vw, 2rem); line-height: 1.2; font-weight: 750; font-stretch: 112%; letter-spacing: -.02em; }
 .greet output { color: #b9380f; }
 .friends-row { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 4.75rem; justify-content: start; gap: .55rem; margin: 1.35rem calc(-1 * var(--gutter)) 0; padding: .5rem var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; list-style: none; }
 .friends-row::-webkit-scrollbar { display: none; }
@@ -222,5 +250,5 @@ html:not(.js) :is(.floor, .ticks) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .view img, .stroke-mid img { transform: none; }
+  .view img { transform: none; }
 }

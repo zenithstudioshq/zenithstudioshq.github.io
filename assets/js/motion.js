@@ -1,7 +1,7 @@
 // The scroll scenes, driven by GSAP and ScrollTrigger. Everything can be read and used without them.
 //
 // Three ideas come from React Bits (https://reactbits.dev, MIT + Commons Clause, see vendor/react-bits-LICENSE.md)
-// and are written anew here without React: ScrollExpand (the Z that opens), ScrollReveal (the words of
+// and are written anew here without React: ScrollExpand (the picture that opens), ScrollReveal (the words of
 // "About") and CountUp (the number of rigs).
 (() => {
   if (!window.gsap || !window.ScrollTrigger) return;
@@ -13,7 +13,7 @@
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const smooth = (t) => t * t * (3 - 2 * t);
 
-  // 1. The Z opens into the town of Bloomvale
+  // 1. The picture in the middle opens into the town of Bloomvale
   const stage = $(".stage");
   if (stage && !low) {
     let nudged = false;

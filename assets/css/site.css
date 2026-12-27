@@ -6,19 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Sansita";
-  src: url("../fonts/sansita.woff2") format("woff2");
-  font-weight: 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Lilita One";
-  src: url("../fonts/lilita-one.woff2") format("woff2");
-  font-display: swap;
-}
-
 :root {
   --ground: #050c08;
   --surface: #0a1510;
@@ -31,8 +18,6 @@
   --section: clamp(4.5rem, 10vw, 8.5rem);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --head: 4rem;
-  --sansita: "Sansita", "Archivo", system-ui, sans-serif;
-  --lilita: "Lilita One", "Archivo", system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -135,10 +120,9 @@ html.locked { overflow: hidden; }
   --cream: #fdf1dc;
   --bark: #3a1b10;
   --teal-ink: #05343a;
-  --round: "Lilita One", "Archivo", system-ui, sans-serif;
 }
 .paw { background: var(--cream); color: var(--bark); --lime: #b9380f; --body: #5b3828; --muted: #7d5b49; --line: #ecd9bb; }
-.paw h2, .paw h3, .paw-name { font-family: var(--round); font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
+.paw h2 { font-weight: 750; font-stretch: 118%; letter-spacing: -.035em; }
 .paw h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.05; }
 .paw section { padding-block: var(--section); }
 
@@ -149,11 +133,13 @@ html.locked { overflow: hidden; }
 .panda { width: 100%; align-self: end; transform-origin: 50% 91.84%; animation: peek .9s cubic-bezier(.3, 1.5, .5, 1) backwards; }
 @keyframes peek { from { transform: scale(.88); } }
 .paw-text { padding-bottom: calc(var(--ledge) + 1.5rem); }
-.paw-name { font-size: clamp(3.6rem, 9vw, 8rem); line-height: 1; color: #fff; -webkit-text-stroke: .1em var(--bark); paint-order: stroke fill; margin-left: .04em; }
+/* the name of every game in the same lettering */
+.paw-name, .bv-name { font-weight: 850; font-stretch: 118%; letter-spacing: -.05em; line-height: 1; }
+.paw-name { font-size: clamp(3.2rem, 8vw, 7rem); color: var(--bark); }
 .paw-text .status { margin: 1.3rem 0 1rem; color: var(--teal-ink); }
-.paw-text .lead { font-family: var(--round); font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.2; margin-bottom: .8rem; }
+.paw-text .lead { font-weight: 700; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.2; margin-bottom: .8rem; }
 .paw-text p:not([class]) { max-width: 31rem; font-size: 1.12rem; font-weight: 500; }
-.paw-button { display: inline-block; margin-top: 1.7rem; padding: .85rem 1.7rem; border-radius: 1.1rem; background: var(--bark); color: #fff; font-family: var(--round); font-size: 1.15rem; text-decoration: none; box-shadow: 0 .3rem 0 #1d0b05; transition: transform .15s, box-shadow .15s; }
+.paw-button { display: inline-block; margin-top: 1.7rem; padding: .85rem 1.7rem; border-radius: 1.1rem; background: var(--bark); color: #fff; font-weight: 650; font-size: 1.0625rem; text-decoration: none; box-shadow: 0 .3rem 0 #1d0b05; transition: transform .15s, box-shadow .15s; }
 .paw-button:hover { transform: translateY(.15rem); box-shadow: 0 .15rem 0 #1d0b05; }
 .paw-button:focus-visible { outline-color: var(--bark); }
 
@@ -299,13 +285,13 @@ html.locked { overflow: hidden; }
 .missing h1 { font-size: clamp(2.1rem, 5vw, 3.9rem); }
 .missing p { margin: 1.2rem 0 2rem; color: var(--body); }
 
-/* Bloomvale: cream, walnut and evergreen from the game, and the lettering of its signs */
+/* Bloomvale: cream, walnut and evergreen from the game */
 .bv { --cream: #fff4df; --walnut: #4a2f22; background: var(--cream); color: var(--walnut); --lime: #2f7a24; --body: #5f4536; --muted: #7a5a45; --line: #ead7b4; }
-.bv h2, .bv h3, .bv-name { font-family: var(--sansita); font-weight: 800; font-stretch: 100%; letter-spacing: -.01em; }
-.bv-name { color: #fff4df; -webkit-text-stroke: .11em #4a2412; paint-order: stroke fill; line-height: 1; filter: drop-shadow(0 .045em 0 #2c1409); }
+.bv h2, .bv h3 { font-weight: 750; font-stretch: 118%; letter-spacing: -.035em; }
+.bv-name { color: #fff; text-shadow: 0 .02em .06em rgb(20 8 2 / .85), 0 0 .45em rgb(20 8 2 / .75); }
 .bv p { color: var(--body); }
 .bv .status { color: var(--lime); }
-.bv-button { display: inline-flex; align-items: center; gap: .6rem; min-height: 3.25rem; padding: .55rem 1.5rem; border: .28rem solid #dba564; border-radius: 1rem; background: #2c7a34; color: #fff; font-family: var(--sansita); font-size: 1.2rem; text-decoration: none; box-shadow: 0 .28rem 0 #7b4a22; transition: transform .15s, box-shadow .15s; }
+.bv-button { display: inline-flex; align-items: center; gap: .6rem; min-height: 3.25rem; padding: .55rem 1.5rem; border: .28rem solid #dba564; border-radius: 1rem; background: #2c7a34; color: #fff; font-weight: 650; font-size: 1.0625rem; text-decoration: none; box-shadow: 0 .28rem 0 #7b4a22; transition: transform .15s, box-shadow .15s; }
 .bv-button:hover { transform: translateY(.14rem); box-shadow: 0 .14rem 0 #7b4a22; }
 .bv-button:focus-visible { outline-color: var(--walnut); }
 .wide-device { position: relative; display: block; padding: 1.5% 1.6%; border-radius: 7% / 15%; background: #0b0b0e; box-shadow: inset 0 0 0 1px #55555c, 0 1rem 2.2rem rgb(60 30 10 / .28); }
@@ -329,10 +315,10 @@ html.locked { overflow: hidden; }
 .bv-hero { position: relative; overflow: hidden; background: #79c0ea; }
 .bv-hero > picture img { width: 100%; height: clamp(30rem, 82vh, 58rem); object-fit: cover; object-position: 50% 100%; }
 .bv-hero .wrap { position: absolute; inset: clamp(1.75rem, 5vw, 4.5rem) 0 auto; }
-.bv-hero .bv-name { font-size: clamp(3.4rem, 18.2vw, 14rem); text-align: center; }
+.bv-hero .bv-name { font-size: clamp(2.7rem, 14.4vw, 12rem); text-align: center; }
 .bv section { padding-block: var(--section); }
-.bv h2 { font-size: clamp(2.2rem, 9vw, 4.2rem); line-height: 1.02; }
-.bv h3 { font-size: clamp(1.7rem, 6.5vw, 2.5rem); line-height: 1.08; }
+.bv h2 { font-size: clamp(1.9rem, 7.8vw, 3.7rem); line-height: 1.05; }
+.bv h3 { font-size: clamp(1.45rem, 5.6vw, 2.1rem); line-height: 1.12; }
 .bv .lede { margin-top: 1.1rem; max-width: 38rem; font-size: 1.1875rem; }
 .bv-start { display: grid; gap: 1.5rem clamp(2.5rem, 6vw, 6rem); }
 .bv-start p { font-size: 1.1875rem; max-width: 38rem; }
@@ -391,12 +377,10 @@ html.locked { overflow: hidden; }
 .world + .world .wrap { padding-bottom: calc(clamp(2.75rem, 13vw, 10rem) + 2.5rem); }
 .world .wrap { display: grid; gap: 1.1rem; justify-items: start; padding-block: 1.75rem calc(clamp(2.75rem, 13vw, 10rem) + 2.5rem); }
 .world:last-of-type .wrap { padding-bottom: clamp(3rem, 7vw, 6rem); }
-.world h2 { font-size: clamp(2.7rem, 12.5vw, 6rem); line-height: 1; }
+.world h2 { font-size: clamp(2.5rem, 11vw, 4.6rem); font-weight: 800; font-stretch: 118%; letter-spacing: -.045em; line-height: 1; }
 .world .lead { max-width: 30rem; font-size: 1.25rem; line-height: 1.4; }
 .world .facts { width: 100%; margin-top: .5rem; }
-.world.paw h2 { font-family: var(--lilita); }
 .world.tycoon { background: var(--ground); }
-.world.tycoon h2 { font-weight: 800; letter-spacing: -.045em; }
 @media (min-width: 62rem) {
   .world { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; }
   .world .art { min-height: 44rem; }
@@ -499,7 +483,7 @@ html.locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* "Explore games" leads to the moment when the Z has opened; 5rem is the scroll padding of the page */
+/* "#games" leads to the moment when the town has opened; 5rem is the scroll padding of the page */
 .jump { position: absolute; left: 0; top: calc(78vh + 5rem); top: calc(78svh + 5rem); }
 .at-contact .talk { margin-top: 0; padding-top: clamp(3rem, 8vw, 6rem); min-height: calc(100svh - var(--head) - 14rem); clip-path: none; }
 .next .icon { margin-left: auto; width: 1.75rem; height: 1.75rem; transition: transform .3s var(--ease); }
