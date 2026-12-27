@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Games | Zenith Studios</title>
-  <meta name="description" content="The games of Zenith Studios: Pawville, a game about caring for animals, and Zenith Tycoon, an idle tycoon game about cryptocurrency mining. Both are coming soon to iPhone and iPad.">
+  <meta name="description" content="Three games for iPhone and iPad: bring a town back to life in Bloomvale, look after animals in Pawville and build a mining business in Zenith Tycoon.">
   <link rel="canonical" href="https://zenithstudioshq.github.io/games/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zenith Studios">
   <meta property="og:title" content="Games | Zenith Studios">
-  <meta property="og:description" content="The games of Zenith Studios: Pawville, a game about caring for animals, and Zenith Tycoon, an idle tycoon game about cryptocurrency mining. Both are coming soon to iPhone and iPad.">
+  <meta property="og:description" content="Three games for iPhone and iPad: bring a town back to life in Bloomvale, look after animals in Pawville and build a mining business in Zenith Tycoon.">
   <meta property="og:url" content="https://zenithstudioshq.github.io/games/">
   <meta property="og:image" content="https://zenithstudioshq.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,80 +17,84 @@
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/sansita.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js"></script>
+  <script defer src="/assets/js/vendor/gsap.min.js"></script>
+  <script defer src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/js/motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo.webp" width="320" height="320" alt=""><span>Zenith <b>Studios</b></span></a>
-      <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" alt=""><span>Zenith Studios</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
       <nav class="nav" id="nav" aria-label="Main">
         <ul>
-          <li><a href="/">Home</a></li>
           <li><a href="/games/" aria-current="page">Games</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/news/">News</a></li>
           <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <ul class="nav-games" aria-label="Our games">
+          <li><a href="/games/bloomvale/"><img src="/assets/img/bloomvale/icon.webp" width="256" height="256" loading="lazy" alt="">Bloomvale</a></li>
+          <li><a href="/games/pawville/"><img src="/assets/img/pawville/icon.webp" width="192" height="192" loading="lazy" alt="">Pawville</a></li>
+          <li><a href="/games/zenith-tycoon/"><img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" loading="lazy" alt="">Zenith Tycoon</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <header class="page-head wrap">
-      <h1>Games</h1>
-      <p>Two very different worlds, both coming soon to iPhone and iPad.</p>
-    </header>
+    <h1 class="sr">Our games</h1>
 
-    <!-- To add a game, copy one whole <article class="game"> block and change its ids, text, image and link. -->
-    <article class="game" id="pawville" aria-labelledby="pawville-title">
+    <!-- To add a game, copy one whole <section class="world"> and change its id, colours, text, image and link. -->
+    <section class="world bv" id="bloomvale" aria-labelledby="bloomvale-title">
+      <a class="art" href="/games/bloomvale/" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/img/bloomvale/pavilion-720.avif 720w, /assets/img/bloomvale/pavilion-1440.avif 1440w" sizes="(min-width: 62rem) 58vw, 130vw"><img src="/assets/img/bloomvale/pavilion-720.webp" srcset="/assets/img/bloomvale/pavilion-720.webp 720w, /assets/img/bloomvale/pavilion-1440.webp 1440w" sizes="(min-width: 62rem) 58vw, 130vw" width="1440" height="1200" fetchpriority="high" alt=""></picture></a>
       <div class="wrap">
-        <div class="game-text">
-          <div class="game-head">
-            <img src="/assets/img/pawville/icon.webp" width="192" height="192" alt="">
-            <h2 id="pawville-title">Pawville</h2>
-          </div>
-          <p class="lead">Start with one little dog. Grow a whole park.</p>
-          <dl class="facts">
-            <div><dt>Status</dt><dd class="status">Coming soon</dd></div>
-            <div><dt>Platform</dt><dd>iPhone and iPad</dd></div>
-            <div><dt>Genre</dt><dd>Pet care and park building</dd></div>
-          </dl>
-          <a class="more" href="/games/pawville/">More about Pawville</a>
-        </div>
-        <a class="cut" href="/games/pawville/" tabindex="-1" aria-hidden="true"><img src="/assets/img/pawville/friends-square.webp" width="1100" height="976" alt=""></a>
+        <h2 id="bloomvale-title">Bloomvale</h2>
+        <p class="lead">Bring a forgotten town back to life, one puzzle at a time.</p>
+        <dl class="facts"><div><dt>Status</dt><dd class="status">In development</dd></div><div><dt>Platform</dt><dd>iPhone and iPad</dd></div><div><dt>Genre</dt><dd>Puzzle and town renovation</dd></div></dl>
+        <a class="bv-button" href="/games/bloomvale/">Visit Bloomvale <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
-    </article>
+    </section>
 
-    <article class="game" id="zenith-tycoon" aria-labelledby="zenith-tycoon-title">
+    <section class="world paw" id="pawville" aria-labelledby="pawville-title">
+      <a class="art" href="/games/pawville/" tabindex="-1" aria-hidden="true"><img src="/assets/img/pawville/friends-square.webp" width="1100" height="976" alt="" loading="lazy"></a>
       <div class="wrap">
-        <div class="game-text">
-          <div class="game-head">
-            <img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" alt="">
-            <h2 id="zenith-tycoon-title">Zenith Tycoon</h2>
-          </div>
-          <p class="lead">Start in a bedroom. End up running a power plant.</p>
-          <dl class="facts">
-            <div><dt>Status</dt><dd class="status">Coming soon</dd></div>
-            <div><dt>Platform</dt><dd>iPhone and iPad</dd></div>
-            <div><dt>Genre</dt><dd>Idle tycoon</dd></div>
-          </dl>
-          <a class="more" href="/games/zenith-tycoon/">More about Zenith Tycoon</a>
-        </div>
-        <a class="cut" href="/games/zenith-tycoon/" tabindex="-1" aria-hidden="true"><img src="/assets/img/zenith-tycoon/reactor.webp" width="1200" height="1004" loading="lazy" alt=""></a>
+        <h2 id="pawville-title">Pawville</h2>
+        <p class="lead">Start with one little dog. Grow a whole park.</p>
+        <dl class="facts"><div><dt>Status</dt><dd class="status">Coming soon</dd></div><div><dt>Platform</dt><dd>iPhone and iPad</dd></div><div><dt>Genre</dt><dd>Pet care and park building</dd></div></dl>
+        <a class="paw-button" href="/games/pawville/">Visit Pawville</a>
       </div>
-    </article>
+    </section>
+
+    <section class="world tycoon" id="zenith-tycoon" aria-labelledby="zenith-tycoon-title">
+      <a class="art" href="/games/zenith-tycoon/" tabindex="-1" aria-hidden="true"><img src="/assets/img/zenith-tycoon/reactor.webp" width="1200" height="1004" alt="" loading="lazy"></a>
+      <div class="wrap">
+        <h2 id="zenith-tycoon-title">Zenith Tycoon</h2>
+        <p class="lead">Start in a bedroom. End up running a power plant.</p>
+        <dl class="facts"><div><dt>Status</dt><dd class="status">Coming soon</dd></div><div><dt>Platform</dt><dd>iPhone and iPad</dd></div><div><dt>Genre</dt><dd>Idle tycoon</dd></div></dl>
+        <a class="button" href="/games/zenith-tycoon/">Visit Zenith Tycoon</a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo.webp" width="320" height="320" alt=""><span>Zenith <b>Studios</b></span></a>
-      <p>© 2026 Zenith Studios. All rights reserved.</p>
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" loading="lazy" alt=""><span>Zenith Studios</span></a>
       <ul>
-        <li><a href="/games/zenith-tycoon/">Zenith Tycoon</a></li>
+        <li><a href="/games/bloomvale/">Bloomvale</a></li>
         <li><a href="/games/pawville/">Pawville</a></li>
+        <li><a href="/games/zenith-tycoon/">Zenith Tycoon</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/news/">News</a></li>
         <li><a href="/contact/">Contact</a></li>
+        <li><a href="/games/pawville/privacy/">Pawville privacy</a></li>
+        <li><a href="/games/zenith-tycoon/privacy/">Zenith Tycoon privacy</a></li>
       </ul>
+      <p>© 2026 Zenith Studios. All rights reserved.</p>
     </div>
   </footer>
 </body>

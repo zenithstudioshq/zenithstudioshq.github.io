@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bloomvale | Zenith Studios</title>
+  <meta name="description" content="Bloomvale is a puzzle game for iPhone and iPad about bringing a forgotten town back to life with Match-3, Hidden Object and Spot the Difference. In development at Zenith Studios.">
+  <link rel="canonical" href="https://zenithstudioshq.github.io/games/bloomvale/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zenith Studios">
+  <meta property="og:title" content="Bloomvale | Zenith Studios">
+  <meta property="og:description" content="Bloomvale is a puzzle game for iPhone and iPad about bringing a forgotten town back to life with Match-3, Hidden Object and Spot the Difference. In development at Zenith Studios.">
+  <meta property="og:url" content="https://zenithstudioshq.github.io/games/bloomvale/">
+  <meta property="og:image" content="https://zenithstudioshq.github.io/assets/img/bloomvale/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050c08">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/sansita.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js"></script>
+  <script defer src="/assets/js/restore.js"></script>
+  <script defer src="/assets/js/spot.js"></script>
+  <script defer src="/assets/js/vendor/gsap.min.js"></script>
+  <script defer src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/js/motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" alt=""><span>Zenith Studios</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+          <li><a href="/games/" aria-current="true">Games</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/news/">News</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <ul class="nav-games" aria-label="Our games">
+          <li><a href="/games/bloomvale/"><img src="/assets/img/bloomvale/icon.webp" width="256" height="256" loading="lazy" alt="">Bloomvale</a></li>
+          <li><a href="/games/pawville/"><img src="/assets/img/pawville/icon.webp" width="192" height="192" loading="lazy" alt="">Pawville</a></li>
+          <li><a href="/games/zenith-tycoon/"><img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" loading="lazy" alt="">Zenith Tycoon</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="bv">
+      <header class="bv-hero">
+        <picture><source type="image/avif" srcset="/assets/img/bloomvale/canal-960.avif 960w, /assets/img/bloomvale/canal-1440.avif 1440w" sizes="(min-width: 62rem) 100vw, 200vw"><img src="/assets/img/bloomvale/canal-960.webp" srcset="/assets/img/bloomvale/canal-960.webp 960w, /assets/img/bloomvale/canal-1440.webp 1440w" sizes="(min-width: 62rem) 100vw, 200vw" width="1440" height="1200" fetchpriority="high" alt="A restored canal in Bloomvale with a stone bridge full of flowers, colourful houses, a swan and washing on a line"></picture>
+        <div class="wrap">
+          <h1 class="bv-name">Bloomvale</h1>
+        </div>
+      </header>
+
+      <section class="bv-open">
+        <div class="wrap bv-start">
+          <div>
+            <p class="status">In development for iPhone and iPad</p>
+            <h2>Everybody left. You came back.</h2>
+          </div>
+          <div>
+            <p>The roofs have holes, the harbour is silent and weeds grow through the pavement. Every puzzle you solve earns a Star, and every Star mends something: a fence, a café, a lighthouse, a whole street.</p>
+            <dl class="facts"><div><dt>Platform</dt><dd>iPhone and iPad</dd></div><div><dt>Screen</dt><dd>Landscape</dd></div><div><dt>Genre</dt><dd>Puzzle and town renovation</dd></div><div><dt>Levels</dt><dd>606 so far</dd></div></dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="bv-town" aria-labelledby="town">
+        <div class="wrap">
+          <h2 id="town">Before you, after you</h2>
+          <p class="lede">Choose a district and pull the line across it. Each one has places of its own to restore, step by step.</p>
+          <div class="pick" role="group" aria-label="District">
+            <button type="button" data-id="waterfront" aria-pressed="true">Waterfront</button>
+            <button type="button" data-id="old-town" aria-pressed="false">Old Town</button>
+            <button type="button" data-id="luxury" aria-pressed="false">Luxury District</button>
+            <button type="button" data-id="downtown" aria-pressed="false">Downtown</button>
+            <button type="button" data-id="industrial" aria-pressed="false">Industrial District</button>
+            <button type="button" data-id="suburban" aria-pressed="false">Suburban District</button>
+          </div>
+          <div class="restore" data-restore>
+            <picture class="before"><source type="image/avif" srcset="/assets/img/bloomvale/districts/waterfront-before-800.avif 800w, /assets/img/bloomvale/districts/waterfront-before-1200.avif 1200w" sizes="(min-width: 62rem) 84rem, 92vw"><img src="/assets/img/bloomvale/districts/waterfront-before-800.webp" srcset="/assets/img/bloomvale/districts/waterfront-before-800.webp 800w, /assets/img/bloomvale/districts/waterfront-before-1200.webp 1200w" sizes="(min-width: 62rem) 84rem, 92vw" width="1200" height="900" loading="lazy" alt="Waterfront, ruined and overgrown"></picture>
+            <picture class="after"><source type="image/avif" srcset="/assets/img/bloomvale/districts/waterfront-after-800.avif 800w, /assets/img/bloomvale/districts/waterfront-after-1200.avif 1200w" sizes="(min-width: 62rem) 84rem, 92vw"><img src="/assets/img/bloomvale/districts/waterfront-after-800.webp" srcset="/assets/img/bloomvale/districts/waterfront-after-800.webp 800w, /assets/img/bloomvale/districts/waterfront-after-1200.webp 1200w" sizes="(min-width: 62rem) 84rem, 92vw" width="1200" height="900" loading="lazy" alt="Waterfront, restored"></picture>
+            <span class="seam"></span>
+            <div class="grip"><input type="range" min="4" max="96" value="50" aria-label="How much of the town is restored"><span class="knob"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg></span><span class="grip-hint" aria-hidden="true">Drag to restore</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bv-ways" aria-labelledby="ways">
+        <div class="wrap">
+          <h2 id="ways">Three ways to earn a Star</h2>
+          <article class="way">
+            <div><h3>Match-3</h3><p>Three quarters of the levels. Break the crates, light the lanterns and cut back the ivy before your moves run out. Every third level is a hard one, and no level needs a booster.</p></div>
+            <div class="way-pic"><span class="wide-device"><picture><source type="image/avif" srcset="/assets/img/bloomvale/screens/match-3-800.avif 800w, /assets/img/bloomvale/screens/match-3-1400.avif 1400w" sizes="(min-width: 62rem) 56vw, 92vw"><img src="/assets/img/bloomvale/screens/match-3-800.webp" srcset="/assets/img/bloomvale/screens/match-3-800.webp 800w, /assets/img/bloomvale/screens/match-3-1400.webp 1400w" sizes="(min-width: 62rem) 56vw, 92vw" width="1400" height="644" loading="lazy" alt="A Match-3 board with pumpkins, leaves and flowers in front of a garden path"></picture></span></div>
+          </article>
+          <article class="way">
+            <div><h3>Hidden Object</h3><p>20 rooms with about a hundred things in each of them. What you look for is always shown as a picture, so you can play without reading a word.</p></div>
+            <div class="way-pic"><span class="wide-device"><picture><source type="image/avif" srcset="/assets/img/bloomvale/screens/hidden-object-800.avif 800w, /assets/img/bloomvale/screens/hidden-object-1400.avif 1400w" sizes="(min-width: 62rem) 56vw, 92vw"><img src="/assets/img/bloomvale/screens/hidden-object-800.webp" srcset="/assets/img/bloomvale/screens/hidden-object-800.webp 800w, /assets/img/bloomvale/screens/hidden-object-1400.webp 1400w" sizes="(min-width: 62rem) 56vw, 92vw" width="1400" height="644" loading="lazy" alt="A crowded boat house with a seagull, a buoy and a turtle to find"></picture></span></div>
+          </article>
+          <article class="way play">
+            <div><h3>Spot the Difference</h3><p>Try it here. This is a real pair from the game with seven differences. Tap them in either picture.</p></div>
+            <div class="spot">
+              <script type="application/json">[{"id":"rocking_horse","title":"Rocking horse","x":32.36,"y":52.75,"r":6.39},{"id":"kite","title":"Kite","x":26.91,"y":14.04,"r":8.44},{"id":"flag","title":"Flag on the tower","x":68.47,"y":17.04,"r":4.93},{"id":"swings","title":"Seats of the swings","x":76.91,"y":65.46,"r":8.37},{"id":"basket","title":"Picnic basket","x":29.44,"y":86.42,"r":8.61},{"id":"hedgehog","title":"Hedgehog","x":54.69,"y":86.63,"r":4.06},{"id":"butterfly","title":"Butterfly by the swing","x":82.08,"y":40.83,"r":4.17}]</script>
+              <div class="spot-pair">
+                <div class="spot-pic"><picture><source type="image/avif" srcset="/assets/img/bloomvale/spot/a-720.avif 720w, /assets/img/bloomvale/spot/a-1200.avif 1200w" sizes="(min-width: 46rem) 46vw, 92vw"><img src="/assets/img/bloomvale/spot/a-720.webp" srcset="/assets/img/bloomvale/spot/a-720.webp 720w, /assets/img/bloomvale/spot/a-1200.webp 1200w" sizes="(min-width: 46rem) 46vw, 92vw" width="1200" height="1000" loading="lazy" alt="A playground with a slide, swings and a sandpit in front of a café"></picture></div>
+                <div class="spot-pic"><picture><source type="image/avif" srcset="/assets/img/bloomvale/spot/b-720.avif 720w, /assets/img/bloomvale/spot/b-1200.avif 1200w" sizes="(min-width: 46rem) 46vw, 92vw"><img src="/assets/img/bloomvale/spot/b-720.webp" srcset="/assets/img/bloomvale/spot/b-720.webp 720w, /assets/img/bloomvale/spot/b-1200.webp 1200w" sizes="(min-width: 46rem) 46vw, 92vw" width="1200" height="1000" loading="lazy" alt="The same playground with seven small differences"></picture></div>
+              </div>
+              <div class="spot-bar">
+                <span class="spot-dots" aria-hidden="true"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></span>
+                <button type="button" class="spot-hint">Show me one</button>
+                <button type="button" class="spot-again" hidden>Play again</button>
+                <span class="spot-say" role="status">Seven differences are hidden here.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bv-map" aria-labelledby="map">
+        <div class="wrap">
+          <h2 id="map">Twelve districts on one map</h2>
+          <p class="lede">Six of them can be played in our development build today. The others, from the airport to the pier with its Ferris wheel, are waiting under the clouds and open one by one.</p>
+        </div>
+        <div class="pan" tabindex="0" role="region" aria-label="Map of Bloomvale, scroll sideways to see all of it"><picture><source type="image/avif" srcset="/assets/img/bloomvale/map-900.avif 900w, /assets/img/bloomvale/map-1800.avif 1800w" sizes="max(100vw, 56rem)"><img src="/assets/img/bloomvale/map-900.webp" srcset="/assets/img/bloomvale/map-900.webp 900w, /assets/img/bloomvale/map-1800.webp 1800w" sizes="max(100vw, 56rem)" width="1800" height="1268" loading="lazy" alt="The whole town of Bloomvale from above, between forests and the sea"></picture></div>
+      </section>
+    </div>
+
+    <nav class="nexts" aria-label="Our other games">
+      <a class="next" href="/games/pawville/"><span class="wrap"><img src="/assets/img/pawville/icon.webp" width="192" height="192" loading="lazy" alt=""><span>Pawville</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+      <a class="next" href="/games/zenith-tycoon/"><span class="wrap"><img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" loading="lazy" alt=""><span>Zenith Tycoon</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" loading="lazy" alt=""><span>Zenith Studios</span></a>
+      <ul>
+        <li><a href="/games/bloomvale/">Bloomvale</a></li>
+        <li><a href="/games/pawville/">Pawville</a></li>
+        <li><a href="/games/zenith-tycoon/">Zenith Tycoon</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/games/pawville/privacy/">Pawville privacy</a></li>
+        <li><a href="/games/zenith-tycoon/privacy/">Zenith Tycoon privacy</a></li>
+      </ul>
+      <p>© 2026 Zenith Studios. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Zenith Studios | Independent game studio</title>
-  <meta name="description" content="Zenith Studios is an independent game studio with two games coming soon to iPhone and iPad: Zenith Tycoon, an idle tycoon game, and Pawville, a game about caring for animals.">
+  <meta name="description" content="Zenith Studios is an independent game studio. We are making Bloomvale, Pawville and Zenith Tycoon for iPhone and iPad.">
   <link rel="canonical" href="https://zenithstudioshq.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zenith Studios">
   <meta property="og:title" content="Zenith Studios | Independent game studio">
-  <meta property="og:description" content="Zenith Studios is an independent game studio with two games coming soon to iPhone and iPad: Zenith Tycoon, an idle tycoon game, and Pawville, a game about caring for animals.">
+  <meta property="og:description" content="Zenith Studios is an independent game studio. We are making Bloomvale, Pawville and Zenith Tycoon for iPhone and iPad.">
   <meta property="og:url" content="https://zenithstudioshq.github.io/">
   <meta property="og:image" content="https://zenithstudioshq.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,123 +17,204 @@
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
   <script src="/assets/js/site.js"></script>
+  <script defer src="/assets/js/restore.js"></script>
+  <script defer src="/assets/js/vendor/gsap.min.js"></script>
+  <script defer src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/js/motion.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zenith Studios","url":"https://zenithstudioshq.github.io/","logo":"https://zenithstudioshq.github.io/assets/img/apple-touch-icon.png","email":"madebyzenithstudio@gmail.com"}</script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo.webp" width="320" height="320" alt=""><span>Zenith <b>Studios</b></span></a>
-      <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" alt=""><span>Zenith Studios</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
       <nav class="nav" id="nav" aria-label="Main">
         <ul>
-          <li><a href="/" aria-current="page">Home</a></li>
           <li><a href="/games/">Games</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/news/">News</a></li>
           <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <ul class="nav-games" aria-label="Our games">
+          <li><a href="/games/bloomvale/"><img src="/assets/img/bloomvale/icon.webp" width="256" height="256" loading="lazy" alt="">Bloomvale</a></li>
+          <li><a href="/games/pawville/"><img src="/assets/img/pawville/icon.webp" width="192" height="192" loading="lazy" alt="">Pawville</a></li>
+          <li><a href="/games/zenith-tycoon/"><img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" loading="lazy" alt="">Zenith Tycoon</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <h1><span>Building Games.</span> <span>Creating Worlds.</span></h1>
-        <p>Zenith Studios is an independent game studio with two games on the way to iPhone and iPad: one about building a mining business, one about looking after animals.</p>
-        <div class="hero-actions">
-          <a class="button" href="/games/">See our games</a>
-          <a class="more" href="/contact/">Contact the studio</a>
+    <section class="hero" aria-labelledby="studio">
+      <div class="stage" data-restore>
+        <div class="ruin"><picture><source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/bloomvale/town-before-d-1600.avif 1600w, /assets/img/bloomvale/town-before-d-2400.avif 2400w" sizes="100vw" width="2400" height="1425"><source media="(min-aspect-ratio: 1/1)" type="image/webp" srcset="/assets/img/bloomvale/town-before-d-1600.webp 1600w, /assets/img/bloomvale/town-before-d-2400.webp 2400w" sizes="100vw" width="2400" height="1425"><source type="image/avif" srcset="/assets/img/bloomvale/town-before-m-720.avif 720w, /assets/img/bloomvale/town-before-m-1080.avif 1080w" sizes="100vw"><img src="/assets/img/bloomvale/town-before-m-720.webp" srcset="/assets/img/bloomvale/town-before-m-720.webp 720w, /assets/img/bloomvale/town-before-m-1080.webp 1080w" sizes="100vw" width="1080" height="1944" loading="lazy" fetchpriority="low" decoding="async" alt=""></picture></div>
+        <a class="stroke stroke-mid" href="/games/bloomvale/"><picture><source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/bloomvale/town-after-d-1600.avif 1600w, /assets/img/bloomvale/town-after-d-2400.avif 2400w" sizes="100vw" width="2400" height="1425"><source media="(min-aspect-ratio: 1/1)" type="image/webp" srcset="/assets/img/bloomvale/town-after-d-1600.webp 1600w, /assets/img/bloomvale/town-after-d-2400.webp 2400w" sizes="100vw" width="2400" height="1425"><source type="image/avif" srcset="/assets/img/bloomvale/town-after-m-720.avif 720w, /assets/img/bloomvale/town-after-m-1080.avif 1080w" sizes="100vw"><img src="/assets/img/bloomvale/town-after-m-720.webp" srcset="/assets/img/bloomvale/town-after-m-720.webp 720w, /assets/img/bloomvale/town-after-m-1080.webp 1080w" sizes="100vw" width="1080" height="1944" fetchpriority="high" alt=""></picture><span class="stroke-name">Bloomvale</span></a>
+        <span class="seam"></span>
+        <a class="stroke stroke-top" href="/games/pawville/"><picture><source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/hero/pawville-d-1600.avif 1600w, /assets/img/hero/pawville-d-2400.avif 2400w" sizes="100vw" width="2400" height="475"><source media="(min-aspect-ratio: 1/1)" type="image/webp" srcset="/assets/img/hero/pawville-d-1600.webp 1600w, /assets/img/hero/pawville-d-2400.webp 2400w" sizes="100vw" width="2400" height="475"><source type="image/avif" srcset="/assets/img/hero/pawville-m-780.avif 780w, /assets/img/hero/pawville-m-1170.avif 1170w" sizes="100vw"><img src="/assets/img/hero/pawville-m-780.webp" srcset="/assets/img/hero/pawville-m-780.webp 780w, /assets/img/hero/pawville-m-1170.webp 1170w" sizes="100vw" width="1170" height="406" alt=""></picture><span class="stroke-name">Pawville</span></a>
+        <a class="stroke stroke-bottom" href="/games/zenith-tycoon/"><picture><source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/hero/zenith-tycoon-d-1600.avif 1600w, /assets/img/hero/zenith-tycoon-d-2400.avif 2400w" sizes="100vw" width="2400" height="563"><source media="(min-aspect-ratio: 1/1)" type="image/webp" srcset="/assets/img/hero/zenith-tycoon-d-1600.webp 1600w, /assets/img/hero/zenith-tycoon-d-2400.webp 2400w" sizes="100vw" width="2400" height="563"><source type="image/avif" srcset="/assets/img/hero/zenith-tycoon-m-780.avif 780w, /assets/img/hero/zenith-tycoon-m-1170.avif 1170w" sizes="100vw"><img src="/assets/img/hero/zenith-tycoon-m-780.webp" srcset="/assets/img/hero/zenith-tycoon-m-780.webp 780w, /assets/img/hero/zenith-tycoon-m-1170.webp 1170w" sizes="100vw" width="1170" height="543" alt=""></picture><span class="stroke-name">Zenith Tycoon</span></a>
+        <h1 class="hero-name" id="studio"><b>Zenith</b> <span>Studios</span></h1>
+        <div class="hero-say">
+          <p>Every world starts small.</p>
+          <a class="button" href="#games">Explore games</a>
         </div>
+        <div class="town-title" aria-hidden="true"><span class="bv-name">Bloomvale</span></div>
+        <div class="grip"><input type="range" min="4" max="96" value="50" aria-label="How much of the town is restored"><span class="knob"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg></span><span class="grip-hint" aria-hidden="true">Drag to restore the town</span></div>
       </div>
-      <div class="worlds">
-        <a class="world" href="/games/zenith-tycoon/"><img src="/assets/img/zenith-tycoon/reactor.webp" width="1200" height="1004" alt=""><span>Zenith Tycoon</span></a>
-        <a class="world" href="/games/pawville/"><img src="/assets/img/pawville/dog-window.webp" width="1000" height="1166" alt=""><span>Pawville</span></a>
+      <span class="jump" id="games"></span>
+    </section>
+
+    <section class="bloom bv edge" aria-labelledby="bloomvale">
+      <div class="wrap">
+        <div class="bloom-text">
+          <h2 id="bloomvale" class="rise">Bring Bloomvale back to life</h2>
+          <p class="status rise">In development for iPhone and iPad</p>
+          <p class="rise">Everybody left this town years ago. Solve puzzles, earn Stars and spend them on the next street, house or garden, until people live here again.</p>
+          <a class="bv-button rise" href="/games/bloomvale/">Visit Bloomvale <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <ul class="trio" tabindex="0" aria-label="Three kinds of puzzles in Bloomvale">
+          <li class="rise"><span class="wide-device"><picture><source type="image/avif" srcset="/assets/img/bloomvale/screens/match-3-800.avif 800w, /assets/img/bloomvale/screens/match-3-1400.avif 1400w" sizes="(min-width: 62rem) 40vw, 82vw"><img src="/assets/img/bloomvale/screens/match-3-800.webp" srcset="/assets/img/bloomvale/screens/match-3-800.webp 800w, /assets/img/bloomvale/screens/match-3-1400.webp 1400w" sizes="(min-width: 62rem) 40vw, 82vw" width="1400" height="644" loading="lazy" alt="A Match-3 board with pumpkins, leaves and flowers in front of a garden path"></picture></span><h3>Match-3</h3><p>The way through most of the 606 levels.</p></li>
+          <li class="rise"><span class="wide-device"><picture><source type="image/avif" srcset="/assets/img/bloomvale/screens/hidden-object-800.avif 800w, /assets/img/bloomvale/screens/hidden-object-1400.avif 1400w" sizes="(min-width: 62rem) 40vw, 82vw"><img src="/assets/img/bloomvale/screens/hidden-object-800.webp" srcset="/assets/img/bloomvale/screens/hidden-object-800.webp 800w, /assets/img/bloomvale/screens/hidden-object-1400.webp 1400w" sizes="(min-width: 62rem) 40vw, 82vw" width="1400" height="644" loading="lazy" alt="A crowded boat house with a seagull, a buoy and a turtle to find"></picture></span><h3>Hidden Object</h3><p>Rooms full of things, and a few you need.</p></li>
+          <li class="rise"><span class="wide-device"><picture><source type="image/avif" srcset="/assets/img/bloomvale/screens/spot-the-difference-800.avif 800w, /assets/img/bloomvale/screens/spot-the-difference-1400.avif 1400w" sizes="(min-width: 62rem) 40vw, 82vw"><img src="/assets/img/bloomvale/screens/spot-the-difference-800.webp" srcset="/assets/img/bloomvale/screens/spot-the-difference-800.webp 800w, /assets/img/bloomvale/screens/spot-the-difference-1400.webp 1400w" sizes="(min-width: 62rem) 40vw, 82vw" width="1400" height="644" loading="lazy" alt="Two pictures of a fish market with three differences circled"></picture></span><h3>Spot the Difference</h3><p>Two pictures that are almost the same.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="paw-hero" aria-labelledby="pawville">
+    <section class="paw-hero edge" aria-labelledby="pawville">
       <div class="wrap">
         <div class="paw-text">
           <h2 class="paw-name" id="pawville">Pawville</h2>
           <p class="status">Coming soon to iPhone and iPad</p>
           <p class="lead">Start with one little dog. Grow a whole park.</p>
           <p>Feed your animals, pet them, give them a bubble bath and dress them up. The coins you earn open the next home, and a new friend moves in.</p>
-          <a class="paw-button" href="/games/pawville/">More about Pawville</a>
+          <a class="paw-button" href="/games/pawville/">Visit Pawville</a>
         </div>
-        <img class="panda" src="/assets/img/pawville/panda.webp" width="1000" height="1021" alt="A smiling red panda leaning over a ledge">
+        <img src="/assets/img/pawville/panda.webp" width="1000" height="1021" alt="A smiling red panda leaning over a ledge" class="panda" loading="lazy">
       </div>
     </section>
-    <div class="paw-ledge">
-      <div class="wrap faces" role="img" aria-label="The 18 animals of Pawville">
-        <img src="/assets/img/pawville/animals/shiba.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/scottish-fold.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/bunny.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/lamb.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/piglet.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/goat.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/duckling.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/hedgehog.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/otter.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/red-panda.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/fox.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/fawn.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/alpaca.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/capybara.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/raccoon.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/penguin.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/elephant.webp" width="192" height="192" loading="lazy" alt="">
-        <img src="/assets/img/pawville/animals/snow-leopard.webp" width="192" height="192" loading="lazy" alt="">
-      </div>
+    <div class="greet">
       <div class="wrap">
-        <ul class="peek" tabindex="0" aria-label="Screens from Pawville">
-          <li><span class="device"><img src="/assets/img/pawville/screens/feed.webp" width="540" height="1173" loading="lazy" alt="A fox next to an empty bowl in front of a food stall, with fish, an apple and berries to choose from"></span></li>
-          <li><span class="device"><img src="/assets/img/pawville/screens/shop.webp" width="540" height="1173" loading="lazy" alt="The pet shop: a dog tries on a cowboy hat, with more hats to choose from below"></span></li>
-          <li><span class="device"><img src="/assets/img/pawville/screens/park.webp" width="540" height="1173" loading="lazy" alt="The park around the red panda, with paths, trees and a river"></span></li>
-          <li><span class="device"><img src="/assets/img/pawville/screens/bathe.webp" width="540" height="1173" loading="lazy" alt="An elephant covered in foam in a bathtub, with the words Rub me with the sponge"></span></li>
-          <li><span class="device"><img src="/assets/img/pawville/screens/animal-beats.webp" width="540" height="1173" loading="lazy" alt="Animal Beats: a dog, a cat, a duck and an elephant on a small stage"></span></li>
+        <p>18 friends will move in. Say hello to the <output aria-live="polite">Red Panda</output>.</p>
+        <ul class="friends-row">
+          <li><button type="button" aria-label="Dog" aria-pressed="false"><img src="/assets/img/pawville/animals/shiba.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Cat" aria-pressed="false"><img src="/assets/img/pawville/animals/scottish-fold.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Bunny" aria-pressed="false"><img src="/assets/img/pawville/animals/bunny.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Lamb" aria-pressed="false"><img src="/assets/img/pawville/animals/lamb.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Pig" aria-pressed="false"><img src="/assets/img/pawville/animals/piglet.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Goat" aria-pressed="false"><img src="/assets/img/pawville/animals/goat.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Duck" aria-pressed="false"><img src="/assets/img/pawville/animals/duckling.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Hedgehog" aria-pressed="false"><img src="/assets/img/pawville/animals/hedgehog.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Otter" aria-pressed="false"><img src="/assets/img/pawville/animals/otter.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Red Panda" aria-pressed="true"><img src="/assets/img/pawville/animals/red-panda.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Fox" aria-pressed="false"><img src="/assets/img/pawville/animals/fox.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Deer" aria-pressed="false"><img src="/assets/img/pawville/animals/fawn.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Alpaca" aria-pressed="false"><img src="/assets/img/pawville/animals/alpaca.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Capybara" aria-pressed="false"><img src="/assets/img/pawville/animals/capybara.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Raccoon" aria-pressed="false"><img src="/assets/img/pawville/animals/raccoon.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Penguin" aria-pressed="false"><img src="/assets/img/pawville/animals/penguin.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Elephant" aria-pressed="false"><img src="/assets/img/pawville/animals/elephant.webp" width="192" height="192" loading="lazy" alt=""></button></li>
+          <li><button type="button" aria-label="Snow Leopard" aria-pressed="false"><img src="/assets/img/pawville/animals/snow-leopard.webp" width="192" height="192" loading="lazy" alt=""></button></li>
         </ul>
       </div>
     </div>
 
-    <section class="game zt-band" aria-labelledby="zenith-tycoon">
-      <img class="zt-rig" src="/assets/img/zenith-tycoon/rig.webp" width="1700" height="1133" loading="lazy" alt="A mining rig with three rows of green fans, in front of the power plant in Zenith Tycoon">
-      <div class="wrap">
-        <div class="game-text">
-          <div class="game-head">
-            <img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" alt="">
+    <section class="lift edge" aria-labelledby="zenith-tycoon">
+      <div class="lift-track">
+        <div class="lift-stage">
+          <div class="lift-head">
             <h2 id="zenith-tycoon">Zenith Tycoon</h2>
+            <p>Start in a bedroom. End up running a power plant.</p>
           </div>
+          <div class="views">
+            <div class="view" style="--i:0"><img src="/assets/img/zenith-tycoon/bedroom.webp" width="900" height="805" alt="A small bedroom with a desk, a bed and a few rigs along the wall" loading="lazy" data-name="Bedroom"></div>
+            <div class="view" style="--i:1"><img src="/assets/img/zenith-tycoon/garage.webp" width="900" height="716" alt="A garage with rigs along two walls" loading="lazy" data-name="Garage"></div>
+            <div class="view" style="--i:2"><img src="/assets/img/zenith-tycoon/skytower.webp" width="900" height="1159" alt="An office at the top of a tower, with a neon city behind it" loading="lazy" data-name="SkyTower Office"></div>
+            <div class="view" style="--i:3"><img src="/assets/img/zenith-tycoon/data-center.webp" width="900" height="955" alt="A data center with rigs on two platforms" loading="lazy" data-name="Data Center"></div>
+            <div class="view" style="--i:4"><img src="/assets/img/zenith-tycoon/power-plant.webp" width="900" height="1186" alt="A power plant with four blocks of rigs around a reactor" loading="lazy" data-name="Power Plant"></div>
+          </div>
+          <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+          <div class="floor" aria-hidden="true"><span class="floor-count">5</span><span class="floor-text"><b>Bedroom</b>rigs at work</span></div>
+        </div>
+      </div>
+      <div class="wrap lift-end">
+        <div>
           <p class="status">Coming soon to iPhone and iPad</p>
-          <p class="lead">Start in a bedroom. End up running a power plant.</p>
-          <p>An idle tycoon game about cryptocurrency mining. Buy rigs, fit them with graphics cards, put the earnings into upgrades and move somewhere bigger.</p>
-          <a class="button" href="/games/zenith-tycoon/">More about Zenith Tycoon</a>
+          <p>An idle tycoon game about cryptocurrency mining. Buy rigs, fit them with graphics cards, put the earnings into upgrades and move somewhere bigger. Your rigs keep working while you are away.</p>
+        </div>
+        <a class="button" href="/games/zenith-tycoon/">Visit Zenith Tycoon</a>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About the studio</h2>
+        <p class="say"><span class="ln">One bedroom.</span> <span class="ln">One little dog.</span> <span class="ln">One forgotten town.</span> <span class="ln">Every world we make starts small, and the way up is yours.</span></p>
+        <div class="about-body">
+          <p class="rise">Zenith Studios is an independent game studio. A zenith is the highest point, and getting there step by step is what all our games are about.</p>
+          <p class="rise">We make them for the phone in your hand: easy to pick up, full of things to look at, and fair about what they ask of you.</p>
+        </div>
+        <dl class="rules">
+          <div class="rise"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg>Pictures before words</dt><dd>Whatever you look for in Bloomvale is shown as a picture, never only as a name. Nobody should have to read English to enjoy a puzzle.</dd></div>
+          <div class="rise"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>The odds are on the box</dt><dd>Crates in Pawville are opened with coins, and the game shows the chances before you open one.</dd></div>
+          <div class="rise"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></svg>Play money stays play money</dt><dd>Zenith Tycoon does not mine real cryptocurrency. Its money and coins have no value outside the game.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="news edge" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="head"><h2 id="news-title">Latest news</h2><a class="more" href="/news/">All news</a></div>
+        <ul class="posts">
+          <li class="rise"><a class="post" href="/news/#bloomvale-six-districts"><span class="pic"><picture><source type="image/avif" srcset="/assets/img/bloomvale/districts/waterfront-after-800.avif 800w, /assets/img/bloomvale/districts/waterfront-after-1200.avif 1200w" sizes="(min-width: 62rem) 55vw, 90vw"><img src="/assets/img/bloomvale/districts/waterfront-after-800.webp" srcset="/assets/img/bloomvale/districts/waterfront-after-800.webp 800w, /assets/img/bloomvale/districts/waterfront-after-1200.webp 1200w" sizes="(min-width: 62rem) 55vw, 90vw" width="1200" height="900" loading="lazy" alt="The restored Waterfront of Bloomvale with its lighthouse, beach and harbour"></picture></span><time datetime="2026-12-27">27 December 2026</time><h3><span>Half of Bloomvale can be restored</span></h3><p>Three more districts are playable in our development build. That makes six of twelve, and 606 levels.</p></a></li>
+          <li class="rise"><a class="post" href="/news/#pawville-from-above"><span class="pic"><img src="/assets/img/pawville/friends.webp" width="2200" height="943" alt="All 18 animals of Pawville in front of the fountain in the park" loading="lazy"></span><time datetime="2026-12-25">25 December 2026</time><h3><span>The whole of Pawville at a glance</span></h3><p>You can zoom out twice as far now, and there are 42 new coats to wear.</p></a></li>
+          <li class="rise"><a class="post" href="/news/#zenith-tycoon-snow"><span class="pic"><img src="/assets/img/zenith-tycoon/power-plant-wide.webp" width="2200" height="1238" alt="The power plant of Zenith Tycoon with rows of rigs around a reactor" loading="lazy"></span><time datetime="2026-12-23">23 December 2026</time><h3><span>It snows in Zenith Tycoon</span></h3><p>In December and January, snow falls behind the room while your rigs keep working.</p></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="talk" id="contact" aria-labelledby="talk">
+      <div class="wrap">
+        <h2 id="talk">Write to us.</h2>
+        <div class="cols">
+          <div>
+            <h3 class="who">Players</h3>
+            <p>A question, a bug or an idea for one of our games.</p>
+            <a class="mail" href="mailto:madebyzenithstudio@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>madebyzenithstudio<wbr>@gmail.com</span></a>
+          </div>
+          <div>
+            <h3 class="who">Business and press</h3>
+            <p>Publishing, partnerships, press pictures and interviews.</p>
+            <a class="mail" href="mailto:madebyzenithstudio@gmail.com?subject=Business%20inquiry"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>Send a business inquiry</span></a>
+          </div>
+          <div>
+            <h3 class="who">Your privacy</h3>
+            <ul>
+              <li><a href="/games/pawville/privacy/">Pawville Privacy Policy</a></li>
+              <li><a href="/games/zenith-tycoon/privacy/">Zenith Tycoon Privacy Policy</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
-    <div class="zt-peek">
-      <div class="wrap">
-        <ul class="peek" tabindex="0" aria-label="Screens from Zenith Tycoon">
-          <li><span class="device"><img src="/assets/img/zenith-tycoon/screens/rig.webp" width="540" height="1173" loading="lazy" alt="A rig with twenty graphics cards installed and its income per second"></span></li>
-          <li><span class="device"><img src="/assets/img/zenith-tycoon/screens/market.webp" width="540" height="1173" loading="lazy" alt="The market screen with a portfolio chart and a list of fictional coins"></span></li>
-          <li><span class="device"><img src="/assets/img/zenith-tycoon/screens/plant.webp" width="540" height="1173" loading="lazy" alt="The power plant floating above the Earth, with four blocks of rigs around a reactor"></span></li>
-          <li><span class="device"><img src="/assets/img/zenith-tycoon/screens/upgrades.webp" width="540" height="1173" loading="lazy" alt="The upgrades screen with system upgrades and permanent upgrades"></span></li>
-          <li><span class="device"><img src="/assets/img/zenith-tycoon/screens/rebirth.webp" width="540" height="1173" loading="lazy" alt="The rebirth screen with a large purple crystal"></span></li>
-        </ul>
-      </div>
-    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo.webp" width="320" height="320" alt=""><span>Zenith <b>Studios</b></span></a>
-      <p>© 2026 Zenith Studios. All rights reserved.</p>
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" loading="lazy" alt=""><span>Zenith Studios</span></a>
       <ul>
-        <li><a href="/games/zenith-tycoon/">Zenith Tycoon</a></li>
+        <li><a href="/games/bloomvale/">Bloomvale</a></li>
         <li><a href="/games/pawville/">Pawville</a></li>
+        <li><a href="/games/zenith-tycoon/">Zenith Tycoon</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/news/">News</a></li>
         <li><a href="/contact/">Contact</a></li>
+        <li><a href="/games/pawville/privacy/">Pawville privacy</a></li>
+        <li><a href="/games/zenith-tycoon/privacy/">Zenith Tycoon privacy</a></li>
       </ul>
+      <p>© 2026 Zenith Studios. All rights reserved.</p>
     </div>
   </footer>
 </body>

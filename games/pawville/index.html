@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pawville | Zenith Studios</title>
   <meta name="description" content="Pawville is a game for iPhone and iPad about caring for animals and growing a park around them, with 18 animals, 180 things to wear and six minigames. Coming soon from Zenith Studios.">
   <link rel="canonical" href="https://zenithstudioshq.github.io/games/pawville/">
@@ -25,13 +25,19 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo.webp" width="320" height="320" alt=""><span>Zenith <b>Studios</b></span></a>
-      <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" alt=""><span>Zenith Studios</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
       <nav class="nav" id="nav" aria-label="Main">
         <ul>
-          <li><a href="/">Home</a></li>
           <li><a href="/games/" aria-current="true">Games</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/news/">News</a></li>
           <li><a href="/contact/">Contact</a></li>
+        </ul>
+        <ul class="nav-games" aria-label="Our games">
+          <li><a href="/games/bloomvale/"><img src="/assets/img/bloomvale/icon.webp" width="256" height="256" loading="lazy" alt="">Bloomvale</a></li>
+          <li><a href="/games/pawville/"><img src="/assets/img/pawville/icon.webp" width="192" height="192" loading="lazy" alt="">Pawville</a></li>
+          <li><a href="/games/zenith-tycoon/"><img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" loading="lazy" alt="">Zenith Tycoon</a></li>
         </ul>
       </nav>
     </div>
@@ -157,23 +163,26 @@
       </section>
     </div>
 
-    <a class="next" href="/games/zenith-tycoon/">
-      <span class="wrap">
-        <img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" loading="lazy" alt="">
-        <span><small>Our other game</small> Zenith Tycoon</span>
-      </span>
-    </a>
+    <nav class="nexts" aria-label="Our other games">
+      <a class="next" href="/games/bloomvale/"><span class="wrap"><img src="/assets/img/bloomvale/icon.webp" width="192" height="192" loading="lazy" alt=""><span>Bloomvale</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+      <a class="next" href="/games/zenith-tycoon/"><span class="wrap"><img src="/assets/img/zenith-tycoon-icon.webp" width="192" height="192" loading="lazy" alt=""><span>Zenith Tycoon</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+    </nav>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo.webp" width="320" height="320" alt=""><span>Zenith <b>Studios</b></span></a>
-      <p>© 2026 Zenith Studios. All rights reserved.</p>
+      <a class="brand" href="/" aria-label="Zenith Studios, home"><img src="/assets/img/logo-120.webp" width="120" height="120" loading="lazy" alt=""><span>Zenith Studios</span></a>
       <ul>
-        <li><a href="/games/zenith-tycoon/">Zenith Tycoon</a></li>
+        <li><a href="/games/bloomvale/">Bloomvale</a></li>
         <li><a href="/games/pawville/">Pawville</a></li>
+        <li><a href="/games/zenith-tycoon/">Zenith Tycoon</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/news/">News</a></li>
         <li><a href="/contact/">Contact</a></li>
+        <li><a href="/games/pawville/privacy/">Pawville privacy</a></li>
+        <li><a href="/games/zenith-tycoon/privacy/">Zenith Tycoon privacy</a></li>
       </ul>
+      <p>© 2026 Zenith Studios. All rights reserved.</p>
     </div>
   </footer>
 </body>
